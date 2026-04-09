@@ -1,0 +1,33 @@
+# Secure API Credentials
+.env
+
+# Project Antigravity Database
+*.db
+*.sqlite
+antigravity.db
+
+# Generated Output Resumes
+resumes/
+RESUMES/
+*.pdf
+
+# Python Virtual Environments
+venv/
+env/
+.venv/
+Scripts/
+Include/
+Lib/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary JSON Tests & Configs
+temp_*.json
+*.log
+
+# OS Generated Files
+.DS_Store
+Thumbs.db

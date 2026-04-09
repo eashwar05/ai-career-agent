@@ -1,0 +1,47 @@
+N Eashwar
+9035815691 | neashwar05@gmail.com | LinkedIn | GitHub
+
+SUMMARY
+Results-driven AI and Full-Stack Engineering student pursuing a B.Tech in Electronics and Communication Engineering. Proven expertise in developing machine learning pipelines, scalable backend APIs, and modern frontend applications. Adept at leading teams, automating workflows with LLMs, and optimizing performance for web and IoT data systems.
+
+TECHNICAL SKILLS
+Languages: C, C++, Python, Java, HTML, CSS, JavaScript, SQL
+Libraries/Frameworks: BeautifulSoup, NumPy, Pandas, MATLAB, PyTorch, Scikit-learn, OpenCV, React, FastAPI
+Tools & Platforms: AWS, GCP, Node.js, Keil uVision, Figma, Verilog HDL, Vercel, Vite
+
+EXPERIENCE
+Engineering Intern | Gantner Instruments | Perungudi, Chennai | May 2024 – Jul 2024
+• Streamlined data acquisition pipeline, enhancing processing speed by 25% using efficient data integration methods for IoT devices.
+• Collaborated with cross-functional R&D teams, contributing to 3 key projects involving real-time industrial data analysis.
+• Documented technical findings and created onboarding material for new interns, improving knowledge transfer.
+
+Design and Marketing Head | IEEE-VIT | Vellore, India | Jan 2024 – Present
+• Led a team of 10+ designers, launching 15+ successful campaigns and boosting social media engagement by 45%.
+• Spearheaded "SourceSprint" as point-of-contact, attracting 100+ participants and improving Git/GitHub literacy among students.
+• Redesigned IEEE-VIT website UI/UX, increasing traffic by 65% and improving load time by 30%.
+• Initiated collaboration with tech clubs, expanding outreach and improving inter-club coordination.
+
+PROJECTS
+Email Management System | Python, CrewAI, Hugging Face, Pandas
+• Engineered an AI-driven system to classify 10,000+ unread emails into categories with 92% accuracy using CrewAI agents and Hugging Face LLM.
+• Automated classification, reducing manual review time by 80% and improving overall productivity.
+• Utilized Pandas for scalable data processing, enabling real-time parsing and storage.
+• Integrated alert system for high-priority emails, instantly notifying users and enhancing responsiveness.
+
+Nutmunch - Premium Nut Concierge | React, FastAPI, Python, Framer Motion
+• Developed a full-stack luxury e-commerce platform using React and Vite, integrating Framer Motion for sophisticated UI/UX animations.
+• Engineered a robust REST API backend with FastAPI to efficiently manage product catalogs, cart functionalities, and checkout workflows.
+• Deployed the highly responsive application on Vercel, ensuring optimal performance and cross-device compatibility.
+
+Job Suggester | Python, Llama-3, Transformers, NLP
+• Developed an intelligent job recommender that parsed resumes and matched skills to job roles with an 86% relevance score.
+• Fine-tuned LLaMA-3 transformer on 30K labeled samples, improving classification precision and recall.
+• Created a user-friendly interface allowing drag-and-drop resume uploads with instant job matches.
+
+EDUCATION
+Vellore Institute of Technology | Vellore, India | 2022 – Present
+B.Tech in Electronics and Communication Engineering
+
+CERTIFICATIONS
+• Completed: Introduction to Cybersecurity (Credly)
+• Completed: HTML, CSS & JavaScript for Web Developers (Coursera)

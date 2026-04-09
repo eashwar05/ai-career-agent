@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+      size: letter;
+      margin: 0.5in 0.5in;
+  }
+  body { 
+      font-family: 'Times New Roman', Times, serif; 
+      font-size: 11pt; 
+      color: #000; 
+      line-height: 1.15; 
+      margin: 0; 
+  }
+  h1 { 
+      font-size: 24pt; 
+      margin-top: 0;
+      margin-bottom: 2pt; 
+      color: #000; 
+      text-align: center; 
+      font-variant: small-caps;
+      font-weight: bold;
+  }
+  .contact-info { 
+      text-align: center; 
+      font-size: 10pt; 
+      margin-bottom: 8pt; 
+      color: #000;
+  }
+  .contact-info a {
+      color: #000;
+      text-decoration: underline;
+  }
+  h2 { 
+      font-size: 11pt; 
+      border-bottom: 1pt solid #000; 
+      margin-top: 8pt; 
+      margin-bottom: 4pt; 
+      color: #000; 
+      padding-bottom: 2pt; 
+      text-transform: uppercase;
+      font-weight: bold;
+  }
+  .resume-item-block {
+      margin-bottom: 2pt;
+  }
+  .resume-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 2pt;
+  }
+  .flex-left { text-align: left; }
+  .flex-right { text-align: right; }
+  
+  .bold { font-weight: bold; }
+  .italic { font-style: italic; }
+  .small { font-size: 10pt; }
+  
+  ul { 
+      margin: 2pt 0 4pt 0; 
+      padding-left: 0.15in; 
+      list-style-type: none; /* We will use custom bullet */
+  }
+  li { 
+      margin-bottom: 2pt; 
+      font-size: 10pt;
+      position: relative;
+  }
+  li::before {
+      content: "•"; /* tiny bullet */
+      font-size: 8pt;
+      position: absolute;
+      left: -0.15in;
+      top: 0.5pt;
+  }
+</style>
+</head>
+<body>
+
+<h1>N Eashwar</h1>
+<div class="contact-info">
+  <span class="small">9035815691 &nbsp;|&nbsp; <a href="mailto:neashwar05@gmail.com">neashwar05@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/n-eashwar-8680a9259/">LinkedIn</a> &nbsp;|&nbsp; <a href="https://github.com/eashwar05">GitHub</a></span>
+</div>
+
+<h2>Technical Skills</h2>
+<ul style="list-style-type: none; padding-left: 0; margin-top: 6pt;">
+    <li style="margin-left: 0.15in;"><span class="bold small">Languages:</span> <span class="small">C, C++, Python, Java, HTML, CSS, JavaScript, SQL</span></li>
+    <li style="margin-left: 0.15in;"><span class="bold small">Libraries/Frameworks:</span> <span class="small">BeautifulSoup, NumPy, Pandas, MATLAB, PyTorch, Scikit-learn, OpenCV, React, FastAPI</span></li>
+    <li style="margin-left: 0.15in;"><span class="bold small">Tools & Platforms:</span> <span class="small">AWS, GCP, Node.js, Keil uVision, Figma, Verilog HDL, Vercel, Vite</span></li>
+</ul>
+
+<h2>Professional Experience</h2>
+{% for exp in experience %}
+<div class="resume-item-block">
+    <div class="resume-flex bold">
+        <div class="flex-left">{{ exp.role }}</div>
+        <div class="flex-right">{{ exp.date }}</div>
+    </div>
+    <div class="resume-flex italic small">
+        <div class="flex-left">{{ exp.company }}</div>
+        <div class="flex-right">{{ exp.location }}</div>
+    </div>
+    <ul>
+        {% for point in exp.points %}
+        <li>{{ point }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+
+<h2>Projects</h2>
+{% for proj in projects %}
+<div class="resume-item-block">
+    <div class="resume-flex">
+        <div class="flex-left small"><span class="bold">{{ proj.name }}</span> | <span class="italic">{{ proj.tech_stack }}</span></div>
+        <div class="flex-right small"></div>
+    </div>
+    <ul>
+        {% for point in proj.points %}
+        <li>{{ point }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endfor %}
+
+<h2>Education</h2>
+<div class="resume-item-block">
+    <div class="resume-flex bold">
+        <div class="flex-left">Vellore Institute of Technology</div>
+        <div class="flex-right">2022 &ndash; Present</div>
+    </div>
+    <div class="resume-flex italic small">
+        <div class="flex-left">B.Tech in Electronics and Communication Engineering</div>
+        <div class="flex-right">Vellore, India</div>
+    </div>
+</div>
+
+<h2>Certificates</h2>
+<div class="resume-item-block">
+    <div class="resume-flex">
+        <div class="flex-left bold">Introduction to Cybersecurity (<a href="https://www.credly.com/badges/c2964ad2-772d-4bb4-aab1-ac329a7b2685/linked_in_profile">Credly</a>)</div>
+        <div class="flex-right"></div>
+    </div>
+    <div class="resume-flex">
+        <div class="flex-left bold">HTML, CSS & JavaScript for Web Developers (<a href="https://www.coursera.org/account/accomplishments/verify/GA6UVWWRUULD">Coursera</a>)</div>
+        <div class="flex-right">Jun 2025</div>
+    </div>
+</div>
+
+</body>
+</html>
