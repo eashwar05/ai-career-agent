@@ -9,6 +9,7 @@ import os
 import sqlite3
 import json
 import time
+import argparse
 from dotenv import load_dotenv
 
 # Try importing the new google-genai SDK, fallback to google-generativeai
@@ -47,7 +48,7 @@ def upgrade_db_schema():
     conn.close()
 
 # 3. AI Setup & Evaluation
-def evaluate_jobs():
+def evaluate_jobs(target_job_id=None):
     if not os.getenv("GEMINI_API_KEY"):
         print("Error: GEMINI_API_KEY is not set in the .env file.")
         return
@@ -83,7 +84,10 @@ def evaluate_jobs():
     cursor = conn.cursor()
 
     # Fetch jobs that need evaluation
-    cursor.execute("SELECT id, job_id, title, description FROM jobs WHERE status = 'pending_review'")
+    if target_job_id:
+        cursor.execute("SELECT id, job_id, title, description FROM jobs WHERE id = ?", (target_job_id,))
+    else:
+        cursor.execute("SELECT id, job_id, title, description FROM jobs WHERE status = 'pending_review'")
     pending_jobs = cursor.fetchall()
     
     if not pending_jobs:
@@ -222,5 +226,9 @@ def evaluate_jobs():
     print("="*40 + "\n")
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Phase 2: AI Job Evaluator")
+    parser.add_argument("--job_id", type=int, help="Target a specific job ID")
+    args = parser.parse_args()
+    
     upgrade_db_schema()
-    evaluate_jobs()
+    evaluate_jobs(target_job_id=args.job_id)

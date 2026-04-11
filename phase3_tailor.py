@@ -9,8 +9,8 @@ and generates PDFs via WeasyPrint.
 import os
 import sqlite3
 import re
-import time
 import json
+import argparse
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -46,7 +46,7 @@ OUTPUT_DIR = Path("resumes")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def generate_resumes():
+def generate_resumes(target_job_id=None):
     if not os.getenv("GEMINI_API_KEY"):
         print("Error: GEMINI_API_KEY is not set in the .env file.")
         return
@@ -81,7 +81,10 @@ def generate_resumes():
     cursor = conn.cursor()
 
     # Fetch jobs that were approved in Phase 2
-    cursor.execute("SELECT id, job_id, company_name, title, description, tailoring_keyword FROM jobs WHERE status = 'PROCEED'")
+    if target_job_id:
+        cursor.execute("SELECT id, job_id, company_name, title, description, tailoring_keyword FROM jobs WHERE id = ?", (target_job_id,))
+    else:
+        cursor.execute("SELECT id, job_id, company_name, title, description, tailoring_keyword FROM jobs WHERE status = 'PROCEED'")
     approved_jobs = cursor.fetchall()
     
     if not approved_jobs:
@@ -270,4 +273,8 @@ OUTPUT: Return ONLY a JSON object with this strict structure extracting fields n
     print("\nPhase 3 complete! Check the /resumes folder.")
 
 if __name__ == "__main__":
-    generate_resumes()
+    parser = argparse.ArgumentParser(description="Phase 3: Resume Tailoring Agent")
+    parser.add_argument("--job_id", type=int, help="Target a specific job ID")
+    args = parser.parse_args()
+    
+    generate_resumes(target_job_id=args.job_id)
