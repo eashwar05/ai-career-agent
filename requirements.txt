@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sse-starlette
+python-dotenv
+google-genai
+google-generativeai
+groq
+jinja2
+playwright
+requests
+gunicorn

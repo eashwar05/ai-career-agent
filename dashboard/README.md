@@ -1,20 +1,31 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# AI Career Agent Command Center
 
-# Run and deploy your AI Studio app
+This is the React-based frontend for the AI Career Agent (Project Antigravity). It provides a real-time command center for managing your autonomous job application pipeline.
 
-This contains everything you need to run your app locally.
+## 🚀 Features
 
-View your app in AI Studio: https://ai.studio/apps/c56a0070-9d96-4546-8c0b-9f5f1acc45be
+-   **Job Pipeline View**: Monitor jobs through various stages (Ingested, Evaluated, Tailored, Applied).
+-   **Analytics Dashboard**: Success rate funnel and skill demand heatmaps.
+-   **Execution Console**: Trigger pipeline phases directly and stream logs in real-time.
+-   **Manual Control**: One-click access to job portals and tailored resume downloads.
 
-## Run Locally
+## 🛠️ Setup
 
-**Prerequisites:**  Node.js
+1.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
+2.  **Environment Variables**:
+    Ensure the backend is running at `http://localhost:8000`. No specific frontend `.env` is required unless you're changing the API base URL.
+3.  **Run Development Server**:
+    ```bash
+    npm run dev
+    ```
 
+## 🏗️ Tech Stack
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+-   **Framework**: Vite + React + TypeScript
+-   **Styling**: Tailwind CSS
+-   **Icons**: Lucide React
+-   **Charts**: Recharts
+

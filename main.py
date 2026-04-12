@@ -2,14 +2,21 @@ import os
 import sqlite3
 import asyncio
 import subprocess
+import re
 from typing import List, Optional
 from fastapi import FastAPI, HTTPException, Request, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
 from collections import defaultdict
 
 app = FastAPI(title="Project Antigravity Command Center")
+
+# Mount resumes for downloading
+RESUME_DIR = os.path.join(os.getenv("DISK_PATH", "."), "resumes")
+if os.path.exists(RESUME_DIR):
+    app.mount("/resumes", StaticFiles(directory=RESUME_DIR), name="resumes")
 
 # Enable CORS for React development
 app.add_middleware(
@@ -19,7 +26,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-DB_NAME = "antigravity.db"
+DB_NAME = os.path.join(os.getenv("DISK_PATH", "."), "antigravity.db")
+RESUME_DIR = os.path.join(os.getenv("DISK_PATH", "."), "resumes")
+
+# Ensure resume directory exists
+if not os.path.exists(RESUME_DIR):
+    os.makedirs(RESUME_DIR, exist_ok=True)
 
 # ── Data Models ──────────────────────────────────────────────────────────────
 class Job(BaseModel):
@@ -44,12 +56,27 @@ def get_db_connection():
     return conn
 
 # ── Endpoints ────────────────────────────────────────────────────────────────
-@app.get("/api/jobs", response_model=List[Job])
+@app.get("/api/jobs")
 async def get_jobs():
     conn = get_db_connection()
     jobs = conn.execute("SELECT * FROM jobs ORDER BY date_added DESC").fetchall()
     conn.close()
-    return [dict(job) for job in jobs]
+    
+    result = []
+    for job in jobs:
+        j = dict(job)
+        # Replicate Phase 3 sterilization logic for resume filenames
+        if j['company_name'] and j['title']:
+            safe_company = re.sub(r'[\\/*?:"<>|]', "", j['company_name']).replace(" ", "_")
+            safe_title = re.sub(r'[\\/*?:"<>|]', "", j['title']).replace(" ", "_")
+            filename = f"Resume_{safe_company}_{safe_title}.pdf"
+            # In production, we assume the resume serves via the /resumes static mount
+            j['resume_url'] = f"/resumes/{filename}"
+        else:
+            j['resume_url'] = None
+        result.append(j)
+        
+    return result
 
 @app.put("/api/jobs/{id}")
 async def update_job(id: int, update: JobUpdate):
@@ -168,6 +195,10 @@ async def stream_logs(process_id: str, request: Request):
             if await request.is_disconnected():
                 break
             
+            # If buffer was reset (shorter than last_idx), reset search
+            if last_idx > len(process_logs[process_id]):
+                last_idx = 0
+
             if last_idx < len(process_logs[process_id]):
                 for i in range(last_idx, len(process_logs[process_id])):
                     yield {
@@ -177,7 +208,7 @@ async def stream_logs(process_id: str, request: Request):
                 last_idx = len(process_logs[process_id])
             
             # Check if process finished (marker in logs)
-            if last_idx > 0 and "--- Process Finished" in process_logs[process_id][-1]:
+            if process_logs[process_id] and "--- Process Finished" in process_logs[process_id][-1]:
                 # Send one last check and then potentially end or just wait
                 pass
 
