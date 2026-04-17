@@ -10,6 +10,7 @@ import os
 import sqlite3
 import re
 import json
+import time
 import argparse
 from pathlib import Path
 from dotenv import load_dotenv
@@ -250,15 +251,19 @@ OUTPUT: Return ONLY a JSON object with this strict structure extracting fields n
 
             except Exception as e:
                 error_str = str(e)
-                if not use_groq and ("429" in error_str or "Quota" in error_str):
+                is_gemini_rate_limit = not use_groq and ("429" in error_str or "Quota" in error_str)
+                is_gemini_unavailable = not use_groq and ("503" in error_str or "UNAVAILABLE" in error_str)
+
+                if is_gemini_rate_limit or is_gemini_unavailable:
                     consecutive_gemini_fails += 1
                     if consecutive_gemini_fails >= 2 and groq_client:
-                        print(f" -> Gemini API heavily rate limited limits ({consecutive_gemini_fails} times). Switching permanently to Groq API...")
+                        print(f" -> Gemini API unavailable/rate-limited ({consecutive_gemini_fails} times). Switching permanently to Groq API...")
                         use_groq = True
-                        continue # immediately retry with Groq
+                        continue  # immediately retry with Groq
                     else:
-                        print(f" -> Gemini Rate limit hit! Waiting 25 seconds before retrying...")
-                        time.sleep(25)
+                        wait = 30 * (2 ** attempt)  # exponential backoff: 30s, 60s, 120s
+                        print(f" -> Gemini {'overloaded (503)' if is_gemini_unavailable else 'rate limited (429)'}! Waiting {wait}s before retrying (attempt {attempt + 1}/{max_retries})...")
+                        time.sleep(wait)
                 elif use_groq and ("429" in error_str or "rate limit" in error_str.lower()):
                     print(f" -> Groq Rate limit hit! Waiting 15 seconds before retrying...")
                     time.sleep(15)

@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import sqlite3
+import argparse
 import platform
 import subprocess
 import webbrowser
@@ -96,12 +97,17 @@ def update_job_status(conn: sqlite3.Connection, job_id: int, new_status: str):
 
 
 # ── Dispatcher Core ──────────────────────────────────────────────────────────
-def dispatch():
+def dispatch(no_resume: bool = False):
     """
     Main dispatcher loop:
-      1. Query READY_FOR_OUTREACH jobs.
-      2. For each job, locate the resume PDF and open it + the apply URL.
+      1. Query RESUME_GENERATED jobs.
+      2. For each job, locate the resume PDF (unless --no-resume) and open
+         it + the apply URL.
       3. Wait for user input — Enter marks 'APPLIED', 'skip' moves on.
+
+    Args:
+        no_resume: When True, skip the PDF lookup/launch and open only the
+                   apply URL. Useful for applying with your base resume.
     """
     conn = sqlite3.connect(DB_NAME)
     jobs = fetch_ready_jobs(conn)
@@ -123,6 +129,8 @@ def dispatch():
     print()
     print("=" * 52)
     print("  PROJECT ANTIGRAVITY -- PHASE 5: DISPATCHER")
+    if no_resume:
+        print("  ⚠  MODE: No-Resume Bypass (base resume only)")
     print(f"  {total} job(s) queued for outreach")
     print("-" * 52)
     print("  Enter  -> mark as APPLIED")
@@ -139,31 +147,37 @@ def dispatch():
 
         print(f"--- [{idx}/{total}] NOW APPLYING: {title} at {company} ---")
 
-        # 1. Resolve the tailored resume PDF
-        pdf_path = resolve_resume_path(company, title)
+        if no_resume:
+            # ── No-Resume Mode: skip PDF entirely ────────────────────────
+            print(f"  Resume : [skipped — using base resume]")
+            print(f"  Apply  : {apply_url}")
+        else:
+            # ── Normal Mode: resolve tailored PDF ────────────────────────
+            pdf_path = resolve_resume_path(company, title)
 
-        if pdf_path is None:
-            print(f"  [!] Resume PDF not found for '{company} - {title}'.")
-            print(f"      Expected in: {RESUME_DIR}/")
-            print(f"      Skipping this job.\n")
-            skipped_count += 1
-            continue
+            if pdf_path is None:
+                print(f"  [!] Resume PDF not found for '{company} - {title}'.")
+                print(f"      Expected in: {RESUME_DIR}/")
+                print(f"      Tip: run with --no-resume to skip this check.")
+                print(f"      Skipping this job.\n")
+                skipped_count += 1
+                continue
 
-        print(f"  Resume : {pdf_path}")
-        print(f"  Apply  : {apply_url}")
+            print(f"  Resume : {pdf_path}")
+            print(f"  Apply  : {apply_url}")
 
-        # 2. Dual-Launch: open the apply page and the PDF simultaneously
+            try:
+                open_pdf(pdf_path)
+            except Exception as e:
+                print(f"  [!] Could not open PDF viewer: {e}")
+
+        # Open the apply URL in both modes
         try:
             webbrowser.open(apply_url)
         except Exception as e:
             print(f"  [!] Could not open browser: {e}")
 
-        try:
-            open_pdf(pdf_path)
-        except Exception as e:
-            print(f"  [!] Could not open PDF viewer: {e}")
-
-        # 3. Wait for user action
+        # Wait for user action
         print()
         user_input = input("  >> Press Enter when submitted, 'skip' to skip, 'quit' to exit: ").strip().lower()
 
@@ -180,13 +194,22 @@ def dispatch():
 
     # ── Summary ──────────────────────────────────────────────────────────
     conn.close()
-    print("═" * 52)
-    print(f"  DISPATCH COMPLETE — {datetime.now().strftime('%Y-%m-%d %H:%M')}")
+    print("\u2550" * 52)
+    print(f"  DISPATCH COMPLETE \u2014 {datetime.now().strftime('%Y-%m-%d %H:%M')}")
     print(f"  Applied : {applied_count}")
     print(f"  Skipped : {skipped_count}")
-    print("═" * 52)
+    print("\u2550" * 52)
     print()
 
 
 if __name__ == "__main__":
-    dispatch()
+    parser = argparse.ArgumentParser(
+        description="Phase 5 Dispatcher — semi-automated application concierge."
+    )
+    parser.add_argument(
+        "--no-resume",
+        action="store_true",
+        help="Skip the tailored PDF check and launch. Apply with your base resume.",
+    )
+    args = parser.parse_args()
+    dispatch(no_resume=args.no_resume)

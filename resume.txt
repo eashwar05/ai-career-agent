@@ -15,7 +15,7 @@ Engineering Intern | Gantner Instruments | Perungudi, Chennai | May 2024 – Jul
 • Collaborated with cross-functional R&D teams, contributing to 3 key projects involving real-time industrial data analysis.
 • Documented technical findings and created onboarding material for new interns, improving knowledge transfer.
 
-Design and Marketing Head | IEEE-VIT | Vellore, India | Jan 2024 – Present
+Design and Marketing Head | IEEE-VIT | Vellore, India | Jan 2025 – Dec 2025
 • Led a team of 10+ designers, launching 15+ successful campaigns and boosting social media engagement by 45%.
 • Spearheaded "SourceSprint" as point-of-contact, attracting 100+ participants and improving Git/GitHub literacy among students.
 • Redesigned IEEE-VIT website UI/UX, increasing traffic by 65% and improving load time by 30%.
@@ -37,6 +37,39 @@ Job Suggester | Python, Llama-3, Transformers, NLP
 • Developed an intelligent job recommender that parsed resumes and matched skills to job roles with an 86% relevance score.
 • Fine-tuned LLaMA-3 transformer on 30K labeled samples, improving classification precision and recall.
 • Created a user-friendly interface allowing drag-and-drop resume uploads with instant job matches.
+
+Finance Tracker Backend | FastAPI, SQLAlchemy, SQLite, Pydantic, Uvicorn
+• Engineered a high-performance RESTful API to manage financial transactions with full CRUD capabilities and real-time analytical summaries.
+• Developed a custom Role-Based Access Control (RBAC) system (Admin, Analyst, Viewer), securing sensitive endpoints via header-based authentication.
+• Optimized data retrieval by implementing server-side pagination, keyword search, and complex filtering for large-scale financial datasets.
+• Built a comprehensive automated testing suite to validate 100% of API logic, including negative validations and multi-role permission restrictions.
+
+Trader Behavior vs. Market Sentiment Analysis | Python, Pandas, Scikit-Learn, Matplotlib, Seaborn
+• Developed a comprehensive data science pipeline to analyze the correlation between Bitcoin Fear/Greed sentiment and trader performance metrics on Hyperliquid.
+• Engineered advanced quantitative metrics, including Profit Factor and Maximum Drawdown, utilizing Pandas to aggregate high-frequency trade data into daily account-level insights.
+• Identified critical behavioral divergence through segmentation, discovering that high-frequency traders suffer significantly heavier drawdowns during "Extreme Fear" periods compared to selective archetypes.
+• Formulated actionable algorithmic risk-management strategies, including a "Sentiment Circuit Breaker" to reduce trade limits by 30% during market panic, protecting capital from high-volatility drawdowns.
+
+AI career agent | Python, FastAPI, React, Playwright, Gemini 1.5 Flash
+• Engineered a multi-agent system to automate the job search lifecycle, implementing a robust AI failover
+architecture (Gemini, Groq, DeepSeek) to handle rate limits and ensure high availability.
+• Developed a Playwright-driven browser agent to dynamically parse HTML DOM elements and auto-fill complex
+applications, reducing average time-to-apply from 12 minutes to under 40 seconds.
+• Integrated context-aware resume tailoring using LLMs to evaluate job descriptions against a master profile,
+achieving an 86% match relevance score for automated submissions.
+• Built a full-stack dashboard for real-time log streaming and career funnel analytics, enabling data-driven tracking
+and resume A/B testing (Ingested to Interview conversion).
+
+LIK (Love Insurance Kompany) | React, FastAPI, PostgreSQL, Redis, Groq
+• Architected a full-stack diagnostic application utilizing React and FastAPI to mathematically evaluate and visualize
+relationship compatibility.
+• Engineered a multi-tier AI pipeline (Groq, Gemini) with a triple-redundancy fallback architecture, ensuring 99.9%
+uptime for insight generation.
+• Designed a 21-index assessment engine with internal consistency scoring to detect data anomalies and filter biased
+answering patterns.
+• Hardened infrastructure using Redis for sub-millisecond session management and SlowAPI for rate limiting,
+deployed across Vercel and Render.
+
 
 EDUCATION
 Vellore Institute of Technology | Vellore, India | 2022 – Present
