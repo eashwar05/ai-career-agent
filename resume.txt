@@ -7,7 +7,7 @@ Results-driven AI and Full-Stack Engineering student pursuing a B.Tech in Electr
 TECHNICAL SKILLS
 Languages: C, C++, Python, Java, HTML, CSS, JavaScript, SQL
 Libraries/Frameworks: BeautifulSoup, NumPy, Pandas, MATLAB, PyTorch, Scikit-learn, OpenCV, React, FastAPI
-Tools & Platforms: AWS, GCP, Node.js, Keil uVision, Figma, Verilog HDL, Vercel, Vite
+Tools & Platforms: AWS, GCP, Node.js, Keil uVision, Figma, Verilog HDL, Vercel, Vite, Power BI
 
 EXPERIENCE
 Engineering Intern | Gantner Instruments | Perungudi, Chennai | May 2024 – Jul 2024
@@ -61,15 +61,23 @@ achieving an 86% match relevance score for automated submissions.
 and resume A/B testing (Ingested to Interview conversion).
 
 LIK (Love Insurance Kompany) | React, FastAPI, PostgreSQL, Redis, Groq
-• Architected a full-stack diagnostic application utilizing React and FastAPI to mathematically evaluate and visualize
-relationship compatibility.
-• Engineered a multi-tier AI pipeline (Groq, Gemini) with a triple-redundancy fallback architecture, ensuring 99.9%
-uptime for insight generation.
-• Designed a 21-index assessment engine with internal consistency scoring to detect data anomalies and filter biased
-answering patterns.
-• Hardened infrastructure using Redis for sub-millisecond session management and SlowAPI for rate limiting,
-deployed across Vercel and Render.
+• Architected a full-stack diagnostic application utilizing React and FastAPI to mathematically evaluate and visualize relationship compatibility.
+• Engineered a multi-tier AI pipeline (Groq, Gemini) with a triple-redundancy fallback architecture, ensuring 99.9% uptime for insight generation.
+• Designed a 21-index assessment engine with internal consistency scoring to detect data anomalies and filter biased answering patterns.
+• Hardened infrastructure using Redis for sub-millisecond session management and SlowAPI for rate limiting, deployed across Vercel and Render.
 
+Clutchly: Predictive Win-Probability & Player Leverage Engine | Python, XGBoost, Power BI, Pandas
+• Developed an end-to-end data pipeline processing 1,200+ IPL matches, normalizing raw data against Ground Par contexts to accurately assess match state difficulty.
+• Engineered advanced temporal features using Pandas, including a custom pressure_delta signal to capture real-time shifting match momentum.
+• Trained an XGBoost Classifier hitting 82.06% accuracy to derive mathematically rigorous metrics like Win Probability Added (WPA) and Leverage Index (LI).
+• Segmented the player base via a custom Finisher Quadrant matrix using median-based thresholding to isolate and rank high-pressure clutch specialists.
+• Deployed the model across a dual architecture: a premium Power BI dashboard for AI explainability.
+
+Sales Insights Ingestion & Analytics Pipeline | MySQL, Power BI, DAX, ETL
+• Built a MySQL ETL view layer to preprocess raw transactions, stripping string formatting anomalies (`\r`) and normalizing USD to INR.
+• Architected a Power BI Star Schema with optimized 1-to-Many relationships across 4 dimensions, ensuring sub-second rendering latency.
+• Formulated explicit DAX measures and Top-N visual filters to isolate executive KPIs and key revenue-driving distribution channels.
+• Automated the end-to-end data pipeline, eliminating manual cross-regional aggregation to deliver real-time insights to stakeholders.
 
 EDUCATION
 Vellore Institute of Technology | Vellore, India | 2022 – Present

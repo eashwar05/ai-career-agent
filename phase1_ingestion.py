@@ -14,7 +14,12 @@ from dotenv import load_dotenv
 # Load environment variables from the .env file
 load_dotenv()
 
-RAPIDAPI_KEY = os.getenv("RAPIDAPI_KEY")
+RAPIDAPI_KEYS = [
+    os.getenv("RAPIDAPI_KEY"),
+    os.getenv("RAPIDAPI_KEY_2"),
+    os.getenv("RAPIDAPI_KEY_3")
+]
+RAPIDAPI_KEYS = [k for k in RAPIDAPI_KEYS if k] # Filter out empty or None
 RAPIDAPI_HOST = os.getenv("RAPIDAPI_HOST", "active-jobs-db.p.rapidapi.com")
 DB_NAME = "antigravity.db"
 
@@ -41,7 +46,7 @@ def init_db():
 
 # 3. API Fetching
 def fetch_active_jobs():
-    """Fetch jobs from Active Jobs DB"""
+    """Fetch jobs from Active Jobs DB (free tier: 25 req/month, 250 jobs/month)"""
     endpoint = "/active-ats-24h"
     url = f"https://{RAPIDAPI_HOST}{endpoint}"
     
@@ -57,27 +62,49 @@ def fetch_active_jobs():
         "ai_experience_level_filter": "0-2"
     }
 
-    headers = {
-        "x-rapidapi-host": RAPIDAPI_HOST,
-        "x-rapidapi-key": RAPIDAPI_KEY,
-        "Content-Type": "application/json"
-    }
+    for key in RAPIDAPI_KEYS:
+        headers = {
+            "x-rapidapi-host": RAPIDAPI_HOST,
+            "x-rapidapi-key": key,
+            "Content-Type": "application/json"
+        }
 
-    print(f"Executing Active Jobs DB API Scan...")
-    try:
-        response = requests.get(url, headers=headers, params=querystring)
-        response.raise_for_status()
-        return response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"Active Jobs DB API Error: {e}")
-        return None
+        print(f"Executing Active Jobs DB API Scan with key ending in ...{key[-4:]}...")
+        try:
+            response = requests.get(url, headers=headers, params=querystring)
+            if response.status_code in [429, 403]:
+                print(f"   [Active Jobs DB] Rate limit hit or not subscribed (403) for key ...{key[-4:]}, switching to next key...")
+                continue
+                
+            # Log rate limit headers for visibility
+            req_remaining = response.headers.get('X-RateLimit-Requests-Remaining', 'N/A')
+            req_limit     = response.headers.get('X-RateLimit-Requests-Limit', 'N/A')
+            jobs_remaining = response.headers.get('X-RateLimit-Jobs-Remaining', 'N/A')
+            jobs_limit     = response.headers.get('X-RateLimit-Jobs-Limit', 'N/A')
+            print(f"   [Rate Limits] Requests: {req_remaining}/{req_limit} remaining | Jobs: {jobs_remaining}/{jobs_limit} remaining")
+            response.raise_for_status()
+            data = response.json()
+            count = len(data) if isinstance(data, list) else len(data.get('data', data.get('results', [])))
+            print(f"   [Active Jobs DB] Raw records returned: {count}")
+            return data
+        except requests.exceptions.RequestException as e:
+            if hasattr(e, 'response') and e.response is not None and e.response.status_code in [429, 403]:
+                print(f"   [Active Jobs DB] Rate limit hit or not subscribed (403) for key ...{key[-4:]}, switching to next key...")
+                continue
+            print(f"   [Active Jobs DB] API Error: {e}")
+            if hasattr(e, 'response') and e.response is not None:
+                print(f"   [Active Jobs DB] Response body: {e.response.text[:400]}")
+            return None
+            
+    print("   [Active Jobs DB] All keys exhausted or failed.")
+    return None
 
 def fetch_jsearch_jobs():
     """Fetch jobs from JSearch API"""
     url = f"https://jsearch.p.rapidapi.com/search"
     
     querystring = {
-        "query": "Software Engineer OR AI Engineer OR Data Scientist OR Intern",
+        "query": "Software Engineer OR AI Engineer OR Data Scientist OR Intern India",
         "page": "1",
         "num_pages": "1",
         "country": "in",
@@ -85,19 +112,34 @@ def fetch_jsearch_jobs():
         "employment_types": "FULLTIME,INTERN"
     }
 
-    headers = {
-        "x-rapidapi-host": "jsearch.p.rapidapi.com",
-        "x-rapidapi-key": RAPIDAPI_KEY,
-    }
+    for key in RAPIDAPI_KEYS:
+        headers = {
+            "x-rapidapi-host": "jsearch.p.rapidapi.com",
+            "x-rapidapi-key": key,
+        }
 
-    print(f"Executing JSearch API Scan...")
-    try:
-        response = requests.get(url, headers=headers, params=querystring)
-        response.raise_for_status()
-        return response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"JSearch API Error: {e}")
-        return None
+        print(f"Executing JSearch API Scan with key ending in ...{key[-4:]}...")
+        try:
+            response = requests.get(url, headers=headers, params=querystring)
+            if response.status_code in [429, 403]:
+                print(f"   [JSearch] Rate limit hit or not subscribed (403) for key ...{key[-4:]}, switching to next key...")
+                continue
+            response.raise_for_status()
+            data = response.json()
+            count = len(data.get('data', [])) if isinstance(data, dict) else len(data)
+            print(f"   [JSearch] Raw records returned: {count}")
+            return data
+        except requests.exceptions.RequestException as e:
+            if hasattr(e, 'response') and e.response is not None and e.response.status_code in [429, 403]:
+                print(f"   [JSearch] Rate limit hit or not subscribed (403) for key ...{key[-4:]}, switching to next key...")
+                continue
+            print(f"   [JSearch] API Error: {e}")
+            if hasattr(e, 'response') and e.response is not None:
+                print(f"   [JSearch] Response body: {e.response.text[:400]}")
+            return None
+            
+    print("   [JSearch] All keys exhausted or failed.")
+    return None
 
 # 4. Data Parsing & Storage
 def ingest_jobs(api_data):
@@ -128,7 +170,8 @@ def ingest_jobs(api_data):
         job_id = str(job.get('id', job.get('job_id', '')))
         title = job.get('title', job.get('job_title', 'Unknown Title'))
         
-        company = job.get('company', job.get('organization', job.get('employer_name', 'Unknown Company')))
+        # Active Jobs DB uses 'organization' (string or dict); JSearch uses 'employer_name'
+        company = job.get('organization', job.get('company', job.get('employer_name', 'Unknown Company')))
         if isinstance(company, dict):
             company_name = company.get('name', 'Unknown Company')
         else:
@@ -141,7 +184,8 @@ def ingest_jobs(api_data):
         if loc == 'Unknown Location' and 'job_city' in job:
             loc = f"{job.get('job_city', '')}, {job.get('job_state', '')}, {job.get('job_country', '')}".strip(', ')
                 
-        description = job.get('description', job.get('job_description', ''))
+        # Active Jobs DB uses 'description_text'; JSearch uses 'job_description'
+        description = job.get('description_text', job.get('description', job.get('job_description', '')))
         apply_url = job.get('url', job.get('apply_url', job.get('job_apply_link', '')))
 
         if not job_id:

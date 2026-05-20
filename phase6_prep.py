@@ -78,7 +78,8 @@ def call_cerebras(prompt):
             {"role": "system", "content": "You are a professional hiring manager and interview coach."},
             {"role": "user", "content": prompt}
         ],
-        "temperature": 0.7
+        "temperature": 0.7,
+        "max_tokens": 4000
     }
     
     try:
